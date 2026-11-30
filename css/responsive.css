@@ -1,0 +1,57 @@
+/* 반응형 */
+@media (max-width: 1024px) {
+  .hamburger {
+    display: inline-block;
+  }
+
+  .gnb-pc {
+    display: none;
+  }
+
+  header .inner {
+    width: 100%;
+  }
+
+  .main h2 {
+    font-size: 5rem;
+  }
+
+  .portfolio-card {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .portfolio-left img {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+  }
+
+  .portfolio-right {
+    width: 100%;
+  }
+  footer {
+    padding: 30px 20px;
+  }
+}
+
+/* mobile */
+@media (max-width: 767px) {
+  .main h2 {
+    font-size: 2rem;
+  }
+  .profile__wrap {
+    align-items: center;
+    flex-direction: column;
+  }
+  .resume-popup__content {
+    width: 90%;
+  }
+
+  footer .footer__desc {
+    font-size: 1.5rem;
+  }
+}
