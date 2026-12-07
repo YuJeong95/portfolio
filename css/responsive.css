@@ -1,57 +1,192 @@
-/* 반응형 */
-@media (max-width: 1024px) {
-  .hamburger {
-    display: inline-block;
+/* 태블릿 및 소형 데스크톱 - 960px 이하 */
+@media (max-width: 960px) {
+  /* Skills, Projects, Details 그리드 */
+  .skill-grid,
+  .detail-grid,
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .gnb-pc {
-    display: none;
+  /* 메인 비주얼 */
+  .hero-inner {
+    gap: 20px;
   }
 
-  header .inner {
-    width: 100%;
+  /* 메인 코드 일러스트 */
+  .hero-art {
+    overflow: hidden;
   }
 
-  .main h2 {
-    font-size: 5rem;
+  .orbit {
+    width: 190px;
+    height: 190px;
   }
 
-  .portfolio-card {
-    width: 100%;
-    flex-direction: column;
-    align-items: center;
-    padding: 24px;
-    gap: 24px;
+  .code-window {
+    font-size: 15px;
   }
 
-  .portfolio-left img {
-    width: 100%;
-    max-width: 480px;
-    height: auto;
-  }
-
-  .portfolio-right {
-    width: 100%;
-  }
-  footer {
-    padding: 30px 20px;
+  /* 공통 섹션 여백 */
+  .section {
+    padding: 60px 0;
   }
 }
 
-/* mobile */
+/* 태블릿 및 모바일 - 767px 이하 */
 @media (max-width: 767px) {
-  .main h2 {
-    font-size: 2rem;
-  }
-  .profile__wrap {
-    align-items: center;
-    flex-direction: column;
-  }
-  .resume-popup__content {
-    width: 90%;
+  /* 프로젝트 팝업 */
+  .project-modal {
+    width: calc(100% - 32px);
+    border-radius: 16px;
   }
 
-  footer .footer__desc {
-    font-size: 1.5rem;
+  /* 팝업 헤더 */
+  .project-modal-header {
+    padding: 20px;
+    gap: 12px;
+  }
+
+  .project-modal-header h2 {
+    font-size: 21px;
+  }
+
+  /* 팝업 콘텐츠 */
+  .project-modal-body {
+    padding: 20px;
+  }
+
+  /* 주요 담당 업무 */
+  .project-summary {
+    padding: 16px;
+  }
+
+  /* 프로젝트 목록 및 링크 */
+  .project-list li {
+    gap: 10px;
+    padding: 14px 0;
+  }
+
+  .project-list h4 {
+    font-size: 14px;
+  }
+
+  .project-list a {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+
+/* 모바일 - 640px 이하 */
+@media (max-width: 640px) {
+  /* 공통 콘텐츠 너비 */
+  .inner {
+    width: calc(100% - 36px);
+  }
+
+  /* 헤더 및 모바일 GNB */
+  .header-inner {
+    min-height: 60px;
+    flex-wrap: wrap;
+    padding-block: 10px;
+  }
+
+  .menu-toggle:not([hidden]) {
+    display: block;
+  }
+
+  nav {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding-bottom: 10px;
+  }
+
+  nav[hidden] {
+    display: none;
+  }
+
+  /* 메인 비주얼 */
+  .hero-inner {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding-block: 55px;
+  }
+
+  .hero-art {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 49px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+  }
+
+  /* 공통 섹션 레이아웃 */
+  .section {
+    padding: 48px 0;
+  }
+
+  .section-heading h2 {
+    font-size: 32px;
+  }
+
+  /* About - 프로필 및 소개 */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .profile {
+    width: 140px;
+  }
+
+  /* Skills, Projects, Details 그리드 */
+  .skill-grid,
+  .detail-grid,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Skills 및 Details 카드 */
+  .skill,
+  .detail {
+    padding: 20px;
+  }
+
+  /* Career - 경력 타임라인 */
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  /* 맨 위로 이동 버튼 */
+  .top {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+/* 소형 모바일 - 360px 이하 */
+@media (max-width: 360px) {
+  /* 팝업 프로젝트 목록 */
+  .project-list li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+  }
+
+  /* 프로젝트 링크 버튼 */
+  .project-list a {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+/* 소형 모바일 프로젝트 준비 중 문구 */
+@media (max-width: 360px) {
+  .project-list .project-unavailable {
+    grid-column: 2;
   }
 }

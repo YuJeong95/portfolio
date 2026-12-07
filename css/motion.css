@@ -1,0 +1,166 @@
+/* 메인 비주얼 등장 애니메이션 */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 메인 코드 일러스트 움직임 */
+@keyframes code-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-5deg);
+  }
+}
+
+/* 프로젝트 팝업 등장 애니메이션 */
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 프로젝트 팝업 배경 등장 애니메이션 */
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 공통 화살표 스타일 */
+.arrow {
+  display: inline-block;
+}
+
+/* 애니메이션 및 인터랙션 */
+@media (prefers-reduced-motion: no-preference) {
+  /* 메인 비주얼 순차 등장 */
+  .hero-inner > div:first-child > * {
+    animation: hero-enter 1.2s ease-out both;
+  }
+
+  .hero h1 {
+    animation-delay: 0.15s;
+  }
+
+  .hero-lead {
+    animation-delay: 0.3s;
+  }
+
+  .hero-sub {
+    animation-delay: 0.45s;
+  }
+
+  .hero .primary {
+    animation-delay: 0.6s;
+  }
+
+  /* 메인 코드 일러스트 */
+  .hero-art {
+    animation: hero-enter 1.4s ease-out both;
+  }
+
+  .code-window {
+    animation: code-float 6s ease-in-out 1;
+  }
+
+  /* Skills 및 Projects 카드 인터랙션 */
+  .skill,
+  .project {
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+
+  /* 공통 버튼 인터랙션 */
+  .primary,
+  .top {
+    transition: background 0.25s ease;
+  }
+
+  /* 공통 화살표 인터랙션 */
+  .arrow {
+    transition: transform 0.3s ease;
+  }
+
+  /* 프로젝트 팝업 등장 */
+  .project-modal[open] {
+    animation: modal-enter 0.4s ease-out both;
+  }
+
+  .project-modal[open]::backdrop {
+    animation: backdrop-enter 0.4s ease-out both;
+  }
+
+  /* 마우스 사용 환경의 Hover 효과 */
+  @media (hover: hover) and (pointer: fine) {
+    /* Skills 및 Projects 카드 Hover */
+    .skill:hover,
+    .project:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 26px #26344d18;
+      border-color: #a3b2d0;
+    }
+
+    /* 화살표 - 우측 상단 */
+    a:hover .arrow-diagonal,
+    button:hover .arrow-diagonal {
+      transform: translate(3px, -3px);
+    }
+
+    /* 화살표 - 위쪽 */
+    a:hover .arrow-up,
+    button:hover .arrow-up {
+      transform: translateY(-4px);
+    }
+
+    /* 화살표 - 아래쪽 */
+    a:hover .arrow-down,
+    button:hover .arrow-down {
+      transform: translateY(4px);
+    }
+
+    /* 화살표 - 오른쪽 */
+    a:hover .arrow-right,
+    button:hover .arrow-right {
+      transform: translateX(4px);
+    }
+  }
+}
+
+/* 키보드 탐색 시 프로젝트 카드 강조 */
+.project:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--line);
+}
+
+/* 메인 비주얼 키보드 포커스 대응 */
+.hero-inner > div:first-child > :focus-within {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+/* 웹 접근성 - 모션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .project-open,
+  .modal-close,
+  .project-list a,
+  .arrow {
+    transition: none;
+  }
+}
